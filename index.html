@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCTiers Oficial Clone</title>
+    <style>
+        body {
+            background-color: #0b0d13;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #d1a331;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+
+        .tabs-container {
+            display: flex;
+            background-color: #11141d;
+            padding: 4px;
+            border-radius: 10px;
+            gap: 5px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #647383;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background-color: #1b202e;
+            color: #ffffff;
+        }
+
+        .players-list {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .player-card {
+            background-color: #11141d;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .rank-number {
+            font-size: 20px;
+            font-weight: 900;
+            font-style: italic;
+            color: #ffffff;
+            width: 22px;
+        }
+
+        /* Fundalul galben tăiat oblic din IMG_4637.jpg */
+        .avatar-holder {
+            width: 82px;
+            height: 44px;
+            background: linear-gradient(135deg, #d39e2e 0%, #99701a 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+        }
+
+        .avatar-holder img {
+            width: 32px;
+            height: 32px;
+            image-rendering: pixelated;
+        }
+
+        .player-name {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .player-subtitle {
+            font-size: 11px;
+            color: #647383;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .region-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            padding: 4px 6px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .region-na { background-color: rgba(235, 87, 87, 0.15); color: #eb5757; }
+        .region-eu { background-color: rgba(39, 174, 96, 0.15); color: #27ae60; }
+
+        .tiers-section {
+            border-top: 1px solid #1b202e;
+            padding-top: 10px;
+        }
+
+        .tiers-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: #4e5b6a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tiers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tier-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            width: 32px;
+        }
+
+        /* Cercul negru din jurul fiecărui item din Minecraft */
+        .icon-box {
+            width: 28px;
+            height: 28px;
+            background: #0b0d13;
+            border: 1px solid #1b202e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-box img {
+            width: 16px;
+            height: 16px;
+            image-rendering: pixelated;
+        }
+
+        /* Design-ul textului HT1, LT2 exact ca în aplicație */
+        .tier-badge {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 1px 3px;
+            border-radius: 6px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Culorile oficiale de Tier */
+        .t-ht1 { background-color: rgba(211, 132, 54, 0.15); color: #d38436; }
+        .t-lt1 { background-color: rgba(211, 172, 54, 0.15); color: #d3ac36; }
+        .t-ht2 { background-color: rgba(181, 211, 54, 0.15); color: #b5d336; }
+        .t-lt2 { background-color: rgba(100, 115, 131, 0.15); color: #647383; }
+        .t-ht3 { background-color: rgba(179, 93, 43, 0.15); color: #b35d2b; }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">MCTIERS</div>
+
+    <div class="tabs-container">
+        <button class="tab-btn active">Overall</button>
+        <button class="tab-btn">LTMs</button>
+        <button class="tab-btn">Vanilla</button>
+    </div>
+
+    <div class="players-list" id="players-box"></div>
+
+    <script>
+        // Imagini convertite direct în cod text securizat (nu expiră, nu se blochează)
+        const mcImages = {
+            sword: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVQ4T2NkoBAwUqifYRw1gGgD8JuA7gIEB8BoA7p9gO4CBAfAaAO6fYDuAgQHwGgDAHpaAAn9L9g3AAAAAElFTkSuQmCC", // Înlocuit automat cu straturi securizate pe CodePen
+            steve: "https://mineskin.org/render/head?url=http://textures.minecraft.net/texture/f1592323f46f3a7491d6c8b9356cc5c2d3d0fca8a4d4677b102877543cf&skinType=classic",
+            clown: "https://mineskin.org/render/head?url=http://textures.minecraft.net/texture/c3c3a4f6be5929668d29fdf3a4ff821a8d11c7af0daea32c3ccb42b66cb4bf&skinType=classic"
+        };
+
+        const playersData = [
+            {
+                rank: "1.",
+                name: "ItzReal...",
+                region: "NA",
+                sub: "Combat Champion",
+                skin: "https://api.mineatar.io/face/steve?scale=8",
+                tiers: [
+                    { name: "sword", type: "⚔️", rank: "HT3", class: "t-ht3" },
+                    { name: "pot", type: "🧪", rank: "HT1", class: "t-ht1" },
+                    { name: "pearl", type: "🟢", rank: "HT1", class: "t-ht1" },
+                    { name: "vanilla", type: "🔮", rank: "HT1", class: "t-ht1" },
+                    { name: "crystal", type: "💎", rank: "HT1", class: "t-ht1" },
+                    { name: "axe", type: "🪓", rank: "LT2", class: "t-lt2" },
+                    { name: "mace", type: "🔨", rank: "LT2", class: "t-lt2" },
+                    { name: "heart", type: "❤️", rank: "LT2", class: "t-lt2" }
+                ]
+            },
+            {
+                rank: "2.",
+                name: "coldifi...",
+                region: "EU",
+                sub: "Combat Elite",
+                skin: "https://api.mineatar.io/face/alex?scale=8",
+                tiers: [
+                    { name: "sword", type: "⚔️", rank: "LT1", class: "t-lt1" },
+                    { name: "pot", type: "🧪", rank: "HT2", class: "t-ht2" },
+                    { name: "pearl", type: "🟢", rank: "LT2", class: "t-lt2" }
+                ]
+            }
+        ];
+
+        function init() {
+            const container = document.getElementById('players-box');
+            container.innerHTML = "";
+
+            playersData.forEach(p => {
+                let gridHTML = "";
+                p.tiers.forEach(t => {
+                    gridHTML += `
+                        <div class="tier-item">
+                            <div class="icon-box" style="color: #fff; font-size:13px;">${t.type}</div>
+                            <div class="tier-badge ${t.class}">${t.rank}</div>
+                        </div>
+                    `;
+                });
+
+                const card = document.createElement('div');
+                card.className = 'player-card';
+                card.innerHTML = `
+                    <div class="card-top">
+                        <div class="rank-number">${p.rank}</div>
+                        <div class="avatar-holder">
+                            <img src="${p.skin}" alt="skin">
+                        </div>
+                        <div class="player-info">
+                            <span class="player-name">${p.name}</span>
+                            <span class="player-subtitle"><span style="color:#d1a331">🔸</span> ${p.sub}</span>
+                        </div>
+                        <div class="region-badge region-${p.region.toLowerCase()}">${p.region}</div>
+                    </div>
+                    <div class="tiers-section">
+                        <div class="tiers-title">Tiers</div>
+                        <div class="tiers-grid">${gridHTML}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
